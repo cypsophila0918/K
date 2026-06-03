@@ -26,6 +26,8 @@
     --triggered-bg: rgba(251, 113, 133, 0.12);
     --wait: #fb923c;
     --wait-bg: rgba(251, 146, 60, 0.08);
+    --close: #facc15;
+    --close-bg: rgba(250, 204, 21, 0.08);
     --scheduled: #60a5fa;
     --scheduled-bg: rgba(96, 165, 250, 0.08);
     --done: rgba(52, 211, 153, 0.15);
@@ -78,27 +80,27 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 14px;
-    padding: 12px 16px;
+    padding: 10px 14px;
     margin-top: 14px;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 10px;
   }
   
   .live-status {
     display: flex;
     align-items: center;
     gap: 8px;
-    font-size: 12px;
+    font-size: 11px;
     flex: 1;
     min-width: 0;
   }
   
   .live-dot {
-    width: 8px;
-    height: 8px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
     background: var(--down);
     flex-shrink: 0;
@@ -106,17 +108,8 @@
     animation: pulse 2s infinite;
   }
   
-  .live-dot.closed {
-    background: var(--text-dim);
-    box-shadow: none;
-    animation: none;
-  }
-  
-  .live-dot.error {
-    background: var(--triggered);
-    box-shadow: none;
-    animation: none;
-  }
+  .live-dot.closed { background: var(--text-dim); box-shadow: none; animation: none; }
+  .live-dot.error { background: var(--triggered); box-shadow: none; animation: none; }
   
   @keyframes pulse {
     0%, 100% { opacity: 1; }
@@ -134,9 +127,9 @@
     background: var(--surface-strong);
     border: 1px solid var(--border);
     color: var(--text);
-    width: 32px;
-    height: 32px;
-    border-radius: 8px;
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -157,7 +150,7 @@
     border: 1px solid var(--border);
     border-radius: 16px;
     padding: 14px 18px;
-    margin-bottom: 22px;
+    margin-bottom: 20px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -226,26 +219,9 @@
     border-radius: 14px;
     padding: 14px 16px;
     margin-bottom: 10px;
-    cursor: pointer;
     transition: all 0.2s ease;
     position: relative;
     overflow: hidden;
-    -webkit-tap-highlight-color: transparent;
-  }
-  
-  .action:active { transform: scale(0.99); }
-  
-  .action.today {
-    border-color: rgba(52, 211, 153, 0.4);
-    background: var(--today-bg);
-  }
-  
-  .action.today::before {
-    content: '';
-    position: absolute;
-    left: 0; top: 0; bottom: 0;
-    width: 3px;
-    background: var(--today);
   }
   
   .action.triggered {
@@ -261,6 +237,19 @@
     background: var(--triggered);
   }
   
+  .action.close {
+    border-color: rgba(250, 204, 21, 0.4);
+    background: var(--close-bg);
+  }
+  
+  .action.close::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--close);
+  }
+  
   .action.done { opacity: 0.4; background: var(--done); }
   .action.done .action-name { text-decoration: line-through; }
   
@@ -268,8 +257,12 @@
     display: flex;
     align-items: flex-start;
     gap: 10px;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
   }
+  
+  .action-header:active { opacity: 0.7; }
   
   .checkbox {
     width: 20px;
@@ -327,83 +320,154 @@
     margin-top: 2px;
   }
   
-  .badge.today { background: rgba(52, 211, 153, 0.2); color: var(--today); }
   .badge.triggered { background: rgba(251, 113, 133, 0.2); color: var(--triggered); }
+  .badge.close { background: var(--close-bg); color: var(--close); }
   .badge.wait { background: var(--wait-bg); color: var(--wait); }
-  .badge.scheduled { background: var(--scheduled-bg); color: var(--scheduled); }
   
-  .live-data {
-    background: rgba(0, 0, 0, 0.25);
-    border-radius: 10px;
-    padding: 10px 12px;
-    margin-top: 4px;
-  }
-  
-  .live-row {
+  .price-row {
     display: flex;
-    align-items: center;
+    align-items: baseline;
     justify-content: space-between;
-    gap: 10px;
+    padding: 8px 12px;
+    background: rgba(0, 0, 0, 0.25);
+    border-radius: 8px;
+    margin-bottom: 8px;
   }
   
-  .live-row + .live-row { margin-top: 6px; padding-top: 6px; border-top: 1px solid rgba(168, 162, 158, 0.1); }
-  
-  .live-row-label {
+  .price-label {
     font-size: 10px;
     text-transform: uppercase;
     letter-spacing: 0.12em;
     color: var(--text-dim);
   }
   
-  .live-row-value {
+  .price-value {
     font-family: 'JetBrains Mono', monospace;
-    font-weight: 600;
-    font-size: 14px;
+    font-weight: 700;
+    font-size: 18px;
   }
   
-  .live-row-value.up { color: var(--up); }
-  .live-row-value.down { color: var(--down); }
-  .live-row-value.neutral { color: var(--text); }
+  .price-value.up { color: var(--up); }
+  .price-value.down { color: var(--down); }
+  .price-value.neutral { color: var(--text); }
   
   .price-change {
     font-size: 11px;
     margin-left: 4px;
-    opacity: 0.8;
+    font-weight: 600;
   }
   
-  .threshold-edit {
-    background: transparent;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    color: var(--text);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 13px;
-    padding: 3px 6px;
-    width: 70px;
-    text-align: right;
-  }
-  
-  .threshold-edit:focus {
-    outline: none;
-    border-color: var(--text-dim);
-  }
-  
-  .distance {
-    font-size: 11px;
-    margin-top: 8px;
-    color: var(--text-muted);
+  .triggers-list {
     display: flex;
-    align-items: center;
+    flex-direction: column;
     gap: 4px;
   }
   
-  .distance.close { color: var(--wait); }
-  .distance.triggered { color: var(--triggered); font-weight: 600; }
+  .trigger-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 12px;
+    transition: all 0.2s;
+  }
+  
+  .trigger-row.triggered {
+    background: rgba(251, 113, 133, 0.12);
+    border-color: rgba(251, 113, 133, 0.4);
+    color: var(--triggered);
+  }
+  
+  .trigger-row.close {
+    background: rgba(250, 204, 21, 0.08);
+    border-color: rgba(250, 204, 21, 0.3);
+  }
+  
+  .trigger-icon {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 4px;
+  }
+  
+  .trigger-icon.down {
+    color: var(--down);
+    background: rgba(52, 211, 153, 0.12);
+  }
+  
+  .trigger-icon.up {
+    color: var(--up);
+    background: rgba(251, 113, 133, 0.12);
+  }
+  
+  .trigger-icon.date {
+    color: var(--scheduled);
+    background: rgba(96, 165, 250, 0.12);
+    font-size: 9px;
+  }
+  
+  .trigger-icon.red_k {
+    color: var(--accent);
+    background: rgba(251, 191, 36, 0.12);
+    font-size: 9px;
+  }
+  
+  .trigger-row.triggered .trigger-icon {
+    background: rgba(251, 113, 133, 0.25);
+    color: var(--triggered);
+  }
+  
+  .trigger-label {
+    flex: 1;
+    min-width: 0;
+    color: var(--text-muted);
+  }
+  
+  .trigger-row.triggered .trigger-label { color: var(--text); }
+  
+  .threshold-edit {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    color: var(--text);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    padding: 2px 6px;
+    width: 64px;
+    text-align: right;
+  }
+  
+  .threshold-edit.date-edit { width: 120px; }
+  
+  .threshold-edit:focus {
+    outline: none;
+    border-color: var(--border-strong);
+  }
+  
+  .trigger-distance {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-dim);
+    min-width: 64px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+  
+  .trigger-row.triggered .trigger-distance { color: var(--triggered); font-weight: 700; }
+  .trigger-row.close .trigger-distance { color: var(--close); font-weight: 600; }
   
   .note {
-    font-size: 11px;
-    color: var(--text-muted);
-    margin-top: 6px;
+    font-size: 10px;
+    color: var(--text-dim);
+    margin-top: 8px;
     font-style: italic;
   }
   
@@ -477,6 +541,27 @@
     text-align: center;
     margin-top: 14px;
   }
+  
+  .legend {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 10px;
+    font-size: 10px;
+    color: var(--text-dim);
+  }
+  
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  
+  .legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
 </style>
 </head>
 <body>
@@ -487,7 +572,7 @@
         <span class="jb" id="date-display"></span>
       </div>
       <h1 class="fr">今日操作</h1>
-      <div class="subtitle">不在清單上的事，今天都不做</div>
+      <div class="subtitle">上下雙閘門 · 任一觸發即動作</div>
       
       <div class="live-bar">
         <div class="live-status">
@@ -495,7 +580,7 @@
           <span class="live-text" id="status-text">連線中…</span>
         </div>
         <button class="refresh-btn" id="refresh-btn" onclick="fetchPrices()" aria-label="重新整理">
-          <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
             <path d="M14 8C14 11.3137 11.3137 14 8 14C5.5 14 3.5 12.5 2.5 10.5M2 8C2 4.68629 4.68629 2 8 2C10.5 2 12.5 3.5 13.5 5.5M13 2V5.5H9.5M3 14V10.5H6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </button>
@@ -526,38 +611,48 @@
     
     <div class="footer">
       <button class="reset-btn" onclick="resetAll()">清除所有勾選</button>
+      <div class="legend">
+        <div class="legend-item"><span class="legend-dot" style="background:var(--triggered)"></span>已觸發</div>
+        <div class="legend-item"><span class="legend-dot" style="background:var(--close)"></span>接近觸發</div>
+        <div class="legend-item"><span class="legend-dot" style="background:var(--wait)"></span>等訊號</div>
+      </div>
       <div class="timestamp" id="last-updated"></div>
     </div>
   </div>
   
   <script>
-    const STORAGE_KEY = 'today_actions_v2';
+    const STORAGE_KEY = 'today_actions_v3';
     const TWSE_API = 'https://mis.twse.com.tw/stock/api/getStockInfo.jsp';
     
-    // Multiple CORS proxy fallbacks (corsproxy.io requires specific origins, so it's not first)
-    // Each function takes apiUrl and returns { proxyUrl, parseResponse }
     const PROXIES = [
+      {
+        name: 'corsproxy',
+        build: (apiUrl) => ({
+          url: `https://corsproxy.io/?url=${encodeURIComponent(apiUrl)}`,
+          parse: async (r) => await r.json()
+        })
+      },
       {
         name: 'allorigins',
         build: (apiUrl) => ({
           url: `https://api.allorigins.win/raw?url=${encodeURIComponent(apiUrl)}`,
-          parse: async (response) => await response.json()
+          parse: async (r) => await r.json()
         })
       },
       {
         name: 'codetabs',
         build: (apiUrl) => ({
           url: `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(apiUrl)}`,
-          parse: async (response) => await response.json()
+          parse: async (r) => await r.json()
         })
       },
       {
         name: 'allorigins-get',
         build: (apiUrl) => ({
           url: `https://api.allorigins.win/get?url=${encodeURIComponent(apiUrl)}`,
-          parse: async (response) => {
-            const wrapper = await response.json();
-            return JSON.parse(wrapper.contents);
+          parse: async (r) => {
+            const w = await r.json();
+            return JSON.parse(w.contents);
           }
         })
       }
@@ -568,50 +663,58 @@
         id: '009816',
         ticker: 'tse_009816.tw',
         name: '009816 凱基台灣TOP50',
-        sub: '4 張 · 賣出',
-        signal: 'red_k',
-        triggerLabel: '紅 K 日（收盤 > 昨收）',
-        note: '與 0050 重疊，市價單一次出'
+        sub: '4 張 · 一次出',
+        triggers: [
+          { id: 'red_k', signal: 'red_k', label: '紅 K 日（收盤 > 昨收）' }
+        ],
+        note: '與 0050 重疊，市價單一次出 4 張'
       },
       {
         id: '6770',
         ticker: 'tse_6770.tw',
         name: '6770 力積電',
-        sub: '1 張 · 賣出',
-        signal: 'below',
-        defaultThreshold: 80,
-        triggerLabel: '跌破觸發價',
-        note: '建議觸發價：NT$80（5 日線附近）'
+        sub: '1 張 · +67% 浮盈',
+        triggers: [
+          { id: 'down', signal: 'below', defaultThreshold: 80, label: '跌破停利（5日線）' },
+          { id: 'up', signal: 'above', defaultThreshold: 95, label: '強勢停利（前高）' }
+        ],
+        note: '上下任一觸發即賣 1 張'
       },
       {
         id: '2303',
         ticker: 'tse_2303.tw',
         name: '2303 聯電',
-        sub: '1 張 · 賣出（零成本）',
-        signal: 'below',
-        defaultThreshold: 138,
-        triggerLabel: '跌破 10 日線',
-        note: '10 日線價位請依券商圖表更新'
+        sub: '2 張 · 零成本',
+        triggers: [
+          { id: 'down1', signal: 'below', defaultThreshold: 138, label: '跌破10日線（賣1張）' },
+          { id: 'up1', signal: 'above', defaultThreshold: 155, label: '突破前高（賣1張）' },
+          { id: 'down2', signal: 'below', defaultThreshold: 125, label: '跌破月線（賣剩1張）' },
+          { id: 'up2', signal: 'above', defaultThreshold: 170, label: '突破NT$170（賣剩1張）' }
+        ],
+        note: '分張位階出場，每觸發賣 1 張'
       },
       {
         id: '00927',
         ticker: 'tse_00927.tw',
         name: '00927 群益半導體收益',
-        sub: '1 張 · 賣出',
-        signal: 'date',
-        defaultThreshold: '2026-06-20',
-        triggerLabel: '除息後賣出',
-        note: '日期可自行更新'
+        sub: '1 張 · +120% 浮盈',
+        triggers: [
+          { id: 'date', signal: 'date', defaultThreshold: '2026-06-20', label: '除息日（領完息賣）' },
+          { id: 'up', signal: 'above', defaultThreshold: 43, label: '溢價提前停利' },
+          { id: 'down', signal: 'below', defaultThreshold: 39, label: '跌破月線' }
+        ],
+        note: '日期或上下價格任一觸發'
       },
       {
         id: '00981A',
         ticker: 'tse_00981A.tw',
         name: '00981A 主動統一台股增長',
-        sub: '1 張 · 賣出',
-        signal: 'above',
-        defaultThreshold: 32,
-        triggerLabel: '反彈至觸發價',
-        note: '法人連續賣超中，等反彈出場'
+        sub: '1 張',
+        triggers: [
+          { id: 'up', signal: 'above', defaultThreshold: 32, label: '反彈停利' },
+          { id: 'down', signal: 'below', defaultThreshold: 30, label: '跌破前低（停損）' }
+        ],
+        note: '上下任一觸發即賣 1 張'
       }
     ];
     
@@ -624,11 +727,14 @@
         const stored = localStorage.getItem(STORAGE_KEY);
         if (stored) state = JSON.parse(stored);
       } catch (e) {}
-      // Fill in defaults for thresholds not yet set
+      // Fill in defaults for thresholds
       actions.forEach(a => {
-        if (a.defaultThreshold != null && state.thresholds[a.id] == null) {
-          state.thresholds[a.id] = a.defaultThreshold;
-        }
+        if (!state.thresholds[a.id]) state.thresholds[a.id] = {};
+        a.triggers.forEach(t => {
+          if (t.defaultThreshold != null && state.thresholds[a.id][t.id] == null) {
+            state.thresholds[a.id][t.id] = t.defaultThreshold;
+          }
+        });
       });
     }
     
@@ -643,8 +749,9 @@
       render();
     }
     
-    function updateThreshold(id, val) {
-      state.thresholds[id] = val;
+    function updateThreshold(actionId, triggerId, val) {
+      if (!state.thresholds[actionId]) state.thresholds[actionId] = {};
+      state.thresholds[actionId][triggerId] = val;
       save();
       render();
     }
@@ -661,29 +768,21 @@
       const now = new Date();
       const day = now.getDay();
       if (day === 0 || day === 6) return false;
-      const h = now.getHours();
-      const m = now.getMinutes();
-      const t = h * 60 + m;
+      const t = now.getHours() * 60 + now.getMinutes();
       return t >= 9 * 60 && t <= 13 * 60 + 30;
     }
     
     function formatTime(iso) {
       if (!iso) return '尚未更新';
       const d = new Date(iso);
-      const month = d.getMonth() + 1;
-      const day = d.getDate();
-      const hh = String(d.getHours()).padStart(2, '0');
-      const mm = String(d.getMinutes()).padStart(2, '0');
-      const ss = String(d.getSeconds()).padStart(2, '0');
-      return `${month}/${day} ${hh}:${mm}:${ss}`;
+      const pad = n => String(n).padStart(2, '0');
+      return `${d.getMonth()+1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
     }
     
     function getTodayString() {
       const d = new Date();
-      const month = d.getMonth() + 1;
-      const day = d.getDate();
       const weekdays = ['日', '一', '二', '三', '四', '五', '六'];
-      return `${month}/${day} 週${weekdays[d.getDay()]}`;
+      return `${d.getMonth()+1}/${d.getDate()} 週${weekdays[d.getDay()]}`;
     }
     
     function daysUntil(dateStr) {
@@ -701,42 +800,29 @@
       const statusDot = document.getElementById('status-dot');
       btn.classList.add('loading');
       
-      const tickers = actions
-        .filter(a => a.signal !== 'date')
-        .map(a => a.ticker)
-        .join('|');
-      
+      const tickers = [...new Set(actions.map(a => a.ticker))].join('|');
       const apiUrl = `${TWSE_API}?ex_ch=${tickers}&json=1&delay=0&_=${Date.now()}`;
       
-      let lastError = null;
-      let successProxy = null;
       let data = null;
+      let successProxy = null;
       
-      // Try each proxy in sequence until one works
       for (const proxy of PROXIES) {
         try {
           const { url, parse } = proxy.build(apiUrl);
           statusText.textContent = `連線中 (${proxy.name})…`;
-          
           const response = await fetch(url, { 
             method: 'GET',
             signal: AbortSignal.timeout ? AbortSignal.timeout(8000) : undefined
           });
-          
           if (!response.ok) throw new Error('HTTP ' + response.status);
-          
           data = await parse(response);
-          
           if (data && data.msgArray && Array.isArray(data.msgArray)) {
             successProxy = proxy.name;
             break;
-          } else {
-            throw new Error('Invalid response structure');
           }
+          throw new Error('Invalid response');
         } catch (e) {
           console.warn(`Proxy ${proxy.name} failed:`, e.message);
-          lastError = e;
-          continue;
         }
       }
       
@@ -757,82 +843,95 @@
         
         const open = isMarketOpen();
         statusDot.className = 'live-dot' + (open ? '' : ' closed');
-        statusText.textContent = open ? `盤中即時 · ${successProxy}` : `已收盤 · 最後價格`;
+        statusText.textContent = open ? `盤中即時 · ${successProxy}` : '已收盤';
         render();
       } else {
         statusDot.className = 'live-dot error';
-        statusText.textContent = '所有代理皆失敗 · 改用手動模式';
-        console.error('All proxies failed. Last error:', lastError);
-        render(); // Still render with whatever data we have
+        statusText.textContent = '所有代理皆失敗 · 稍後重試';
+        render();
       }
       
       btn.classList.remove('loading');
     }
     
-    function getActionStatus(a) {
-      // Returns: { urgency, urgencyLabel, isTriggered, distance, current, change, changePct }
-      if (a.signal === 'date') {
-        const days = daysUntil(state.thresholds[a.id]);
-        const isPast = days != null && days <= 0;
+    function evaluateTrigger(action, trigger) {
+      const threshold = state.thresholds[action.id]?.[trigger.id] ?? trigger.defaultThreshold;
+      const data = priceData[action.id];
+      
+      if (trigger.signal === 'date') {
+        const days = daysUntil(threshold);
         return {
-          urgency: isPast ? 'today' : 'scheduled',
-          urgencyLabel: isPast ? '可執行' : `排定 ${days} 天後`,
-          isTriggered: isPast,
-          dateInfo: { days, target: state.thresholds[a.id] }
+          threshold,
+          isTriggered: days != null && days <= 0,
+          distance: days,
+          distanceLabel: days == null ? '—' : days <= 0 ? `已過 ${-days} 天` : `${days} 天後`,
+          editable: 'date'
         };
       }
       
-      const data = priceData[a.id];
       if (!data || data.price == null) {
-        return { urgency: 'wait', urgencyLabel: '等訊號', isTriggered: false, current: null };
+        return { threshold, isTriggered: false, distance: null, distanceLabel: '—', editable: trigger.signal === 'red_k' ? null : 'number' };
       }
       
       const current = data.price;
-      const yclose = data.yesterdayClose;
-      const change = yclose != null ? current - yclose : null;
-      const changePct = yclose != null && yclose > 0 ? (change / yclose) * 100 : null;
       
-      if (a.signal === 'red_k') {
+      if (trigger.signal === 'red_k') {
+        const yclose = data.yesterdayClose;
         const isTriggered = yclose != null && current > yclose;
         return {
-          urgency: isTriggered ? 'today' : 'wait',
-          urgencyLabel: isTriggered ? '今天可做' : '等紅 K',
+          threshold: yclose,
           isTriggered,
-          current, change, changePct
+          distance: null,
+          distanceLabel: yclose != null ? (isTriggered ? '已成立' : '未成立') : '—',
+          editable: null
         };
       }
       
-      if (a.signal === 'below') {
-        const threshold = parseFloat(state.thresholds[a.id]);
+      if (trigger.signal === 'below') {
         const isTriggered = current < threshold;
         const distancePct = ((current - threshold) / threshold) * 100;
         return {
-          urgency: isTriggered ? 'triggered' : 'wait',
-          urgencyLabel: isTriggered ? '已觸發' : '等訊號',
-          isTriggered,
-          current, change, changePct,
           threshold,
-          distance: distancePct,
-          distanceLabel: `距觸發 ${distancePct > 0 ? '-' : '+'}${Math.abs(distancePct).toFixed(2)}%`
+          isTriggered,
+          distance: Math.abs(distancePct),
+          distanceLabel: isTriggered ? `已破 ${Math.abs(distancePct).toFixed(1)}%` : `差 ${distancePct.toFixed(1)}%`,
+          editable: 'number'
         };
       }
       
-      if (a.signal === 'above') {
-        const threshold = parseFloat(state.thresholds[a.id]);
+      if (trigger.signal === 'above') {
         const isTriggered = current > threshold;
         const distancePct = ((threshold - current) / current) * 100;
         return {
-          urgency: isTriggered ? 'triggered' : 'wait',
-          urgencyLabel: isTriggered ? '已觸發' : '等訊號',
-          isTriggered,
-          current, change, changePct,
           threshold,
-          distance: distancePct,
-          distanceLabel: `距觸發 ${distancePct > 0 ? '+' : '-'}${Math.abs(distancePct).toFixed(2)}%`
+          isTriggered,
+          distance: Math.abs(distancePct),
+          distanceLabel: isTriggered ? `已破 ${((current - threshold) / threshold * 100).toFixed(1)}%` : `差 ${distancePct.toFixed(1)}%`,
+          editable: 'number'
         };
       }
       
-      return { urgency: 'wait', urgencyLabel: '等訊號', isTriggered: false, current };
+      return { threshold, isTriggered: false, distance: null, distanceLabel: '—', editable: null };
+    }
+    
+    function getActionStatus(action) {
+      const triggerStatuses = action.triggers.map(t => ({ ...t, ...evaluateTrigger(action, t) }));
+      const anyTriggered = triggerStatuses.some(t => t.isTriggered);
+      const distances = triggerStatuses.filter(t => t.distance != null && !t.isTriggered).map(t => t.distance);
+      const closest = distances.length > 0 ? Math.min(...distances) : Infinity;
+      
+      const data = priceData[action.id];
+      
+      return {
+        triggerStatuses,
+        isTriggered: anyTriggered,
+        urgency: anyTriggered ? 'triggered' : closest < 2 ? 'close' : 'wait',
+        urgencyLabel: anyTriggered ? '已觸發' : closest < 2 ? '接近觸發' : '等訊號',
+        current: data?.price ?? null,
+        yclose: data?.yesterdayClose ?? null,
+        change: data && data.yesterdayClose != null ? data.price - data.yesterdayClose : null,
+        changePct: data && data.yesterdayClose && data.yesterdayClose > 0 ? ((data.price - data.yesterdayClose) / data.yesterdayClose) * 100 : null
+      };
     }
     
     function render() {
@@ -850,8 +949,7 @@
       const pending = actions.filter(a => !state.done[a.id]);
       const done = actions.filter(a => state.done[a.id]);
       
-      // Sort pending: triggered > today > wait > scheduled
-      const order = { triggered: 0, today: 1, wait: 2, scheduled: 3 };
+      const order = { triggered: 0, close: 1, wait: 2 };
       const pendingWithStatus = pending.map(a => ({ a, status: getActionStatus(a) }));
       pendingWithStatus.sort((x, y) => order[x.status.urgency] - order[y.status.urgency]);
       
@@ -870,11 +968,8 @@
         completionDiv.innerHTML = `
           <div class="all-done">
             <div class="fr">第一階段完成 ✓</div>
-            <div class="all-done-sub">
-              現金部位建立完畢<br>可以開始進場計畫了
-            </div>
-          </div>
-        `;
+            <div class="all-done-sub">現金部位建立完畢<br>可以開始進場計畫了</div>
+          </div>`;
       } else {
         completionDiv.innerHTML = '';
       }
@@ -887,105 +982,103 @@
       const el = document.createElement('div');
       const urgencyClass = isDone ? 'done' : (status ? status.urgency : 'wait');
       el.className = `action ${urgencyClass}`;
-      el.onclick = (e) => {
-        if (e.target.tagName === 'INPUT') return;
-        toggle(a.id);
-      };
       
-      let liveHtml = '';
+      // Header section (checkbox + name)
+      const header = document.createElement('div');
+      header.className = 'action-header';
+      header.onclick = () => toggle(a.id);
+      
+      let headerHtml = `
+        <div class="checkbox"></div>
+        <div class="action-main">
+          <div class="action-name">${a.name}</div>
+          <div class="action-sub">${a.sub}</div>
+        </div>
+      `;
+      if (!isDone && status) {
+        headerHtml += `<span class="badge ${status.urgency}">${status.urgencyLabel}</span>`;
+      }
+      header.innerHTML = headerHtml;
+      el.appendChild(header);
       
       if (!isDone && status) {
-        if (a.signal === 'date') {
-          liveHtml = `
-            <div class="live-data">
-              <div class="live-row">
-                <span class="live-row-label">目標日期</span>
-                <input type="date" class="threshold-edit" style="width: 130px;" 
-                  value="${state.thresholds[a.id]}" 
-                  onchange="updateThreshold('${a.id}', this.value)">
-              </div>
-            </div>
-          `;
-        } else {
+        // Price row
+        if (status.current != null) {
           const priceColor = status.change == null ? 'neutral' : (status.change > 0 ? 'up' : status.change < 0 ? 'down' : 'neutral');
           const sign = status.change >= 0 ? '+' : '';
-          
-          let priceRow = '';
-          if (status.current != null) {
-            priceRow = `
-              <div class="live-row">
-                <span class="live-row-label">現價</span>
-                <span class="live-row-value ${priceColor}">
-                  ${status.current.toFixed(2)}
-                  ${status.change != null ? `<span class="price-change">${sign}${status.change.toFixed(2)} (${sign}${status.changePct.toFixed(2)}%)</span>` : ''}
-                </span>
-              </div>
-            `;
-          } else {
-            priceRow = `
-              <div class="live-row">
-                <span class="live-row-label">現價</span>
-                <span class="live-row-value neutral">—</span>
-              </div>
-            `;
-          }
-          
-          let thresholdRow = '';
-          if (a.signal === 'below' || a.signal === 'above') {
-            thresholdRow = `
-              <div class="live-row">
-                <span class="live-row-label">${a.signal === 'below' ? '跌破觸發' : '反彈觸發'}</span>
-                <input type="number" step="0.01" class="threshold-edit" 
-                  value="${state.thresholds[a.id]}" 
-                  onchange="updateThreshold('${a.id}', this.value)">
-              </div>
-            `;
-          } else if (a.signal === 'red_k' && status.current != null) {
-            // Show yesterday's close as reference
-            const yclose = priceData[a.id] && priceData[a.id].yesterdayClose;
-            if (yclose != null) {
-              thresholdRow = `
-                <div class="live-row">
-                  <span class="live-row-label">昨收</span>
-                  <span class="live-row-value neutral">${yclose.toFixed(2)}</span>
-                </div>
-              `;
-            }
-          }
-          
-          let distanceHtml = '';
-          if (status.distanceLabel) {
-            const distClass = Math.abs(status.distance || 0) < 2 ? 'close' : '';
-            distanceHtml = `<div class="distance ${distClass} ${status.isTriggered ? 'triggered' : ''}">${status.isTriggered ? '🚨 ' : ''}${status.distanceLabel}</div>`;
-          }
-          
-          liveHtml = `
-            <div class="live-data">
-              ${priceRow}
-              ${thresholdRow}
-            </div>
-            ${distanceHtml}
+          const priceDiv = document.createElement('div');
+          priceDiv.className = 'price-row';
+          priceDiv.innerHTML = `
+            <span class="price-label">現價</span>
+            <span class="price-value ${priceColor}">
+              ${status.current.toFixed(2)}
+              ${status.change != null ? `<span class="price-change">${sign}${status.change.toFixed(2)} (${sign}${status.changePct.toFixed(2)}%)</span>` : ''}
+            </span>
           `;
+          el.appendChild(priceDiv);
+        }
+        
+        // Triggers list
+        const triggersList = document.createElement('div');
+        triggersList.className = 'triggers-list';
+        
+        status.triggerStatuses.forEach(t => {
+          const row = document.createElement('div');
+          let rowClass = 'trigger-row';
+          if (t.isTriggered) rowClass += ' triggered';
+          else if (t.distance != null && t.distance < 2) rowClass += ' close';
+          row.className = rowClass;
+          
+          let iconChar, iconClass;
+          if (t.signal === 'below') { iconChar = '↓'; iconClass = 'down'; }
+          else if (t.signal === 'above') { iconChar = '↑'; iconClass = 'up'; }
+          else if (t.signal === 'date') { iconChar = '日'; iconClass = 'date'; }
+          else if (t.signal === 'red_k') { iconChar = 'K'; iconClass = 'red_k'; }
+          
+          let editorHtml;
+          if (t.editable === 'number') {
+            editorHtml = `<input type="number" step="0.01" class="threshold-edit" value="${t.threshold}" 
+              onchange="updateThreshold('${a.id}', '${t.id}', parseFloat(this.value))">`;
+          } else if (t.editable === 'date') {
+            editorHtml = `<input type="date" class="threshold-edit date-edit" value="${t.threshold}" 
+              onchange="updateThreshold('${a.id}', '${t.id}', this.value)">`;
+          } else if (t.signal === 'red_k') {
+            editorHtml = `<span class="trigger-distance">昨收 ${t.threshold != null ? t.threshold.toFixed(2) : '—'}</span>`;
+          } else {
+            editorHtml = '';
+          }
+          
+          row.innerHTML = `
+            <span class="trigger-icon ${iconClass}">${iconChar}</span>
+            <span class="trigger-label">${t.label}</span>
+            ${t.editable ? editorHtml : ''}
+            <span class="trigger-distance">${t.distanceLabel}</span>
+          `;
+          // Prevent clicking on row from toggling done
+          row.onclick = (e) => e.stopPropagation();
+          
+          triggersList.appendChild(row);
+        });
+        el.appendChild(triggersList);
+        
+        // Triggered banner
+        if (status.isTriggered) {
+          const banner = document.createElement('div');
+          banner.className = 'triggered-banner';
+          const triggered = status.triggerStatuses.filter(t => t.isTriggered);
+          banner.innerHTML = `🚨 ${triggered.map(t => t.label).join(' / ')} · 建議賣出`;
+          el.appendChild(banner);
+        }
+        
+        // Note
+        if (a.note) {
+          const note = document.createElement('div');
+          note.className = 'note';
+          note.textContent = a.note;
+          el.appendChild(note);
         }
       }
       
-      const triggeredBanner = (!isDone && status && status.isTriggered) 
-        ? `<div class="triggered-banner">${a.signal === 'date' ? '✓ 可執行' : status.urgency === 'today' ? '✓ 條件達成，今天可賣' : '🚨 觸發條件成立 · 建議賣出'}</div>` 
-        : '';
-      
-      el.innerHTML = `
-        <div class="action-header">
-          <div class="checkbox"></div>
-          <div class="action-main">
-            <div class="action-name">${a.name}</div>
-            <div class="action-sub">${a.sub}</div>
-          </div>
-          ${!isDone && status ? `<span class="badge ${status.urgency}">${status.urgencyLabel}</span>` : ''}
-        </div>
-        ${liveHtml}
-        ${triggeredBanner}
-        ${!isDone ? `<div class="note">${a.note}</div>` : ''}
-      `;
       return el;
     }
     
@@ -993,7 +1086,7 @@
       if (refreshTimer) clearInterval(refreshTimer);
       refreshTimer = setInterval(() => {
         if (isMarketOpen()) fetchPrices();
-      }, 60000); // every 60 seconds during market hours
+      }, 60000);
     }
     
     load();
@@ -1001,7 +1094,6 @@
     fetchPrices();
     startAutoRefresh();
     
-    // Refresh when tab becomes visible again
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden) fetchPrices();
     });
